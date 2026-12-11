@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-card",
+  "type": "registry:component",
+  "title": "Feature Card",
+  "description": "A responsive feature card with an eyebrow, title, and description.",
+  "files": [
+    {
+      "path": "registry/default/feature-card/feature-card.tsx",
+      "content": "export type FeatureCardProps = {\n  eyebrow?: string;\n  title: string;\n  description: string;\n  href?: string;\n};\n\nexport function FeatureCard({\n  eyebrow = \"Featured\",\n  title,\n  description,\n  href = \"#\",\n}: FeatureCardProps) {\n  return (\n    <a\n      href={href}\n      className=\"group block rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md\"\n    >\n      <span className=\"text-xs font-semibold tracking-[0.16em] text-muted-foreground\">\n        {eyebrow}\n      </span>\n      <h2 className=\"mt-3 text-xl font-semibold tracking-tight\">{title}</h2>\n      <p className=\"mt-2 text-sm leading-6 text-muted-foreground\">{description}</p>\n      <span className=\"mt-5 inline-flex items-center gap-2 text-sm font-medium\">\n        Explore feature <span aria-hidden=\"true\">→</span>\n      </span>\n    </a>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ]
+}

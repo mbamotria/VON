@@ -1,0 +1,2 @@
+export const metadata={title:"Contact"};
+export default function Page(){return <div className="page-shell"><span className="page-kicker">We’re listening</span><h1 className="page-title">Say hello.</h1><p className="page-lede">VON’s verified contact channels are being set up. They’ll be listed here as soon as they’re ready.</p><div className="info-card" style={{maxWidth:600,marginTop:32}}><h3>For an existing order</h3><p>Keep your order reference handy. VON’s support details will be available here before customer orders open.</p></div></div>}

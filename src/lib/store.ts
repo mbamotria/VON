@@ -1,0 +1,31 @@
+import { createClient } from "@/lib/supabase/server";
+
+export type StoreProduct = {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  featured: boolean;
+  product_images: { storage_path: string; alt_text: string }[];
+  product_variants: { id: string; name: string; price_bdt: number; inventory: { quantity: number }[] }[];
+};
+
+export async function getProducts(featuredOnly = false) {
+  try {
+    const supabase = await createClient();
+    let query = supabase.from("products").select("id,name,slug,description,featured,product_images(storage_path,alt_text),product_variants(id,name,price_bdt,inventory(quantity))").eq("published", true).order("created_at", { ascending: false });
+    if (featuredOnly) query = query.eq("featured", true);
+    const { data, error } = await query;
+    if (error) throw error;
+    return { products: (data ?? []) as unknown as StoreProduct[], configured: true };
+  } catch (error) {
+    console.error("Catalog could not be loaded", error instanceof Error ? error.message : typeof error === "object" && error !== null && "message" in error ? String(error.message) : "unknown error");
+    return { products: [] as StoreProduct[], configured: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) };
+  }
+}
+
+export function publicImageUrl(path: string) {
+  const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!base) return "";
+  return `${base}/storage/v1/object/public/von-products/${path.split("/").map(encodeURIComponent).join("/")}`;
+}

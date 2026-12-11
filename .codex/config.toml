@@ -1,0 +1,7 @@
+[mcp_servers.shadcn]
+command = "npx"
+args = ["shadcn@latest", "mcp"]
+
+[mcp_servers.ui-expert]
+command = "npx"
+args = ["-y", "@reallygood83/ui-expert-mcp"]

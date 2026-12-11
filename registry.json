@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "von",
+  "homepage": "http://localhost:4173",
+  "items": [
+    {
+      "name": "feature-card",
+      "type": "registry:component",
+      "title": "Feature Card",
+      "description": "A responsive feature card with an eyebrow, title, and description.",
+      "files": [
+        {
+          "path": "registry/default/feature-card/feature-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+"use client";
+import { FormEvent,useState } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+export function InventoryAdjust({variantId}:{variantId:string}){const [busy,setBusy]=useState(false);const [error,setError]=useState("");const router=useRouter();async function save(e:FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setError("");const f=new FormData(e.currentTarget);const {error}=await createClient().rpc("admin_adjust_inventory",{p_variant_id:variantId,p_delta:Number(f.get("delta")),p_reason:f.get("reason")});setBusy(false);if(error){setError("Adjustment could not be saved.");return}e.currentTarget.reset();router.refresh()}return <form className="inventory-adjust" onSubmit={save}><input type="number" name="delta" aria-label="Stock change; use a negative number to remove stock" placeholder="±" required min="-10000" max="10000"/><input name="reason" aria-label="Reason for stock change" placeholder="Reason" required maxLength={240}/><button disabled={busy}>Save</button>{error&&<span className="form-error">{error}</span>}</form>}
