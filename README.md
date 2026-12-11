@@ -17,6 +17,8 @@ Bangladesh-first storefront built with Next.js App Router, TypeScript, Tailwind 
 
 The database migration is in `supabase/migrations/`. It creates catalog and order tables, role-bound admin procedures, RLS policies, COD checkout, order tracking, a private checkout-attempt table, and the public product-image bucket. The shipping fee is intentionally unset and checkout stays paused until an administrator enters the real fee.
 
+When Supabase has no published products, the storefront shows four generated studio sample concepts (tote, zip pouch, sling, and market tote). Their prices and stock are examples, are not added to Supabase, and cannot be ordered. Replace them with real catalog data before launch.
+
 ## First administrator
 
 There is no public admin signup. Create an Auth user from the Supabase Dashboard, then grant that user the initial VON administrator role using the SQL editor, replacing the placeholder UUID with the Auth user’s ID:

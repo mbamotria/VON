@@ -12,7 +12,7 @@ export function ProductGrid({ products }: { products: StoreProduct[] }) {
     const available = product.product_variants?.some((item) => (item.inventory?.[0]?.quantity ?? 0) > 0);
     return <Link href={`/shop/${product.slug}`} className="product-card" key={product.id}>
       <div className="product-photo">{image ? <Image src={publicImageUrl(image.storage_path)} alt={image.alt_text || product.name} fill sizes="(max-width: 720px) 85vw, 30vw"/> : <div className="product-photo-empty"><PackageOpen size={27}/></div>}
-        {!available && <span className="product-badge">Coming soon</span>}
+        {product.sampleOnly ? <span className="product-badge">Studio sample</span> : !available && <span className="product-badge">Coming soon</span>}
         <span className="product-arrow"><ArrowUpRight size={16}/></span>
       </div>
       <div className="product-meta"><div><h3>{product.name}</h3><p>{variant?.name ?? "Collection"}</p></div><strong>{variant ? formatBDT(variant.price_bdt) : "Price coming soon"}</strong></div>

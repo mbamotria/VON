@@ -1,8 +1,19 @@
 import type { NextConfig } from "next";
 
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const productImagePattern = supabaseUrl
+  ? new URL("/storage/v1/object/public/von-products/**", supabaseUrl)
+  : undefined;
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  images: {
+    remotePatterns: [
+      ...(productImagePattern ? [productImagePattern] : []),
+      { protocol: "https", hostname: "cdn.openart.ai", pathname: "/watermarked_images/**" },
+    ],
+  },
   async headers() {
     return [
       {

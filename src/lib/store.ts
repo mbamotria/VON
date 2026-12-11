@@ -8,12 +8,13 @@ export type StoreProduct = {
   featured: boolean;
   product_images: { storage_path: string; alt_text: string }[];
   product_variants: { id: string; name: string; price_bdt: number; inventory: { quantity: number }[] }[];
+  sampleOnly?: boolean;
 };
 
 export async function getProducts(featuredOnly = false) {
   try {
     const supabase = await createClient();
-    let query = supabase.from("products").select("id,name,slug,description,featured,product_images(storage_path,alt_text),product_variants(id,name,price_bdt,inventory(quantity))").eq("published", true).order("created_at", { ascending: false });
+    let query = supabase.from("products").select("id,name,slug,description,featured,product_images(storage_path,alt_text),product_variants(id,name,price_bdt,inventory(quantity))").eq("published", true).order("created_at", { ascending: false }).abortSignal(AbortSignal.timeout(4500));
     if (featuredOnly) query = query.eq("featured", true);
     const { data, error } = await query;
     if (error) throw error;
