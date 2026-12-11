@@ -49,6 +49,8 @@ pnpm test:e2e
 pnpm build
 ```
 
+For the browser checks, install Playwright’s Chromium once with `pnpm exec playwright install chromium`. Set `PLAYWRIGHT_CHANNEL=msedge` only when you specifically want to use an installed Microsoft Edge browser.
+
 ## Registry and MCP configuration
 
 The original local shadcn registry starter remains available at `http://localhost:4173/r/registry.json` using `node scripts/serve-registry.mjs`. Project MCP entries live in `.codex/config.toml`; restart Codex with this trusted workspace open to load them.
