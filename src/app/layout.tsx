@@ -9,10 +9,13 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "VON — Made for the everyday", template: "%s | VON" },
   description: "Discover VON. Shop the collection with cash on delivery across Bangladesh.",
+  icons: { icon: "/icon.svg", shortcut: "/icon.svg" },
 };
 
+const themeInitScript = `try{const theme=localStorage.getItem("von-theme");const dark=theme?theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=dark?"dark":"light";document.documentElement.style.colorScheme=dark?"dark":"light"}catch{}`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" data-scroll-behavior="smooth"><body>
+  return <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /></head><body>
     <div className="announcement">A little more care in every detail <span>•</span> Cash on delivery available</div>
     <header className="site-header"><nav className="nav-wrap" aria-label="Main navigation">
       <Link className="brand" href="/" aria-label="VON home"><Image src="/brand/von-logo.svg" alt="VON" width={46} height={46} priority /></Link>
